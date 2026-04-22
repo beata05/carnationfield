@@ -92,15 +92,18 @@ export default function MessageModal({ open, onClose, onSubmit }: Props) {
                     메시지
                   </label>
                   <textarea
-                    maxLength={100}
-                    rows={3}
+                    maxLength={300}
+                    rows={4}
                     placeholder="사랑해요, 엄마 아빠 ♥"
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     className="w-full rounded-xl border border-rose-100 bg-rose-50/50 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose-300 placeholder-gray-300 resize-none"
                   />
                   <p className="text-right text-xs text-gray-300 mt-0.5">
-                    {message.length}/100
+                    <span className={message.length >= 270 ? 'text-rose-400' : ''}>
+                      {message.length}
+                    </span>
+                    /300
                   </p>
                 </div>
 
